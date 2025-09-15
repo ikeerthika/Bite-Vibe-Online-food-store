@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delish Dine – Online Food Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #e74c3c;
+      font-size: 2.5rem;
+      
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-info h2 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .product-info p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .price {
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .quantity-controls button {
+      background-color: #ddd;
+      border: none;
+      padding: 6px 12px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .quantity-controls button:hover {
+      background-color: #bbb;
+    }
+
+    .quantity-controls input {
+      width: 40px;
+      text-align: center;
+      font-size: 16px;
+      margin: 0 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 5px;
+      background-color: #f5f5f5;
+    }
+
+    .add-to-cart {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .add-to-cart:hover {
+      background-color: #c0392b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+   
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ BiteVibe – Online Food Store 🍔  🍜  🍟 🌭</h1>
+  </header>
+
+  <div class="container">
+    <div class="product-grid" id="productGrid">
+   
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Delish Dine. All rights reserved.<br>
+    e-mail:ikeerthika@gmail.com
+  </footer>
+
+  <script>
+ 
+    const foodItems = [
+      {
+        name: "Classic Cheeseburger",
+        price: 7.99,
+        img:"burger.webp"
+      },
+      {
+        name: "Margherita Pizza",
+        price: 9.50,
+        img: "pizza.webp"
+      },
+      {
+        name: "Spicy Ramen Bowl",
+        price: 10.99,
+        img: "https://png.pngtree.com/png-vector/20241217/ourlarge/pngtree-d-spicy-instant-ramen-bowl-with-egg-and-vegetables-on-transparent-png-image_14751162.png"
+      },
+      {
+        name: "Salmon Sushi Platter",
+        price: 12.99,
+        img: "https://static.vecteezy.com/system/resources/previews/033/053/503/non_2x/sushi-japanese-cuisine-sushi-rolls-sushi-platter-sushi-bar-sushi-chef-fresh-sushi-sushi-menu-sushi-flavors-ai-generative-png.png"
+      },
+      {
+        name: "Tandoori Chicken",
+        price: 11.25,
+        img: "https://images.rawpixel.com/image_png_social_square/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTEwL3Jhd3BpeGVsb2ZmaWNlNF9waG90b19vZl90YW5kb29yaV9jaGlja2VuX29uX2FfZGlzaF9pbmRpYW5fZm9vZF8xOWM3MWI2Ni1lNTU4LTRkNzctODJhZC1kZWJlMzg0ZWIwNzcucG5n.png"
+      },
+      {
+        name: "Pasta Alfredo",
+        price: 8.75,
+        img: "https://static.vecteezy.com/system/resources/previews/027/546/620/non_2x/bowl-of-fettucini-alfredo-isolated-png.png"
+      },
+      {
+        name: "Loaded Nachos",
+        price: 6.50,
+        img: "https://png.pngtree.com/png-clipart/20231029/original/pngtree-nachos-food-png-image_13454144.png"
+      },
+      {
+        name: "BBQ Wings",
+        price: 7.20,
+        img: "https://static.vecteezy.com/system/resources/previews/036/497/880/non_2x/ai-generated-bbq-chicken-wings-on-a-white-plate-on-transparent-background-png.png"
+      },
+      {
+        name: "Paneer Tikka",
+        price: 9.00,
+        img: "https://w7.pngwing.com/pngs/229/319/png-transparent-paneer-tikka-grilled-skewers.png"
+      },
+      {
+        name: "Grilled Sandwich",
+        price: 5.75,
+        img: "https://static.vecteezy.com/system/resources/thumbnails/042/654/461/small_2x/ai-generated-grilled-cheese-sandwich-with-melting-cheese-free-png.png"
+      },
+      {
+        name: "Veggie Wrap",
+        price: 6.40,
+        img: "https://static.vecteezy.com/system/resources/previews/039/113/070/non_2x/ai-generated-color-full-veggie-wrap-isolated-on-background-free-png.png"
+      },
+      {
+        name: "Chocolate Donut",
+        price: 3.50,
+        img: "https://static.vecteezy.com/system/resources/previews/050/704/289/non_2x/chocolate-donut-isolated-on-transparent-background-free-png.png"
+      },
+      {
+        name: "Fresh Salad Bowl",
+        price: 7.00,
+        img: "https://static.vecteezy.com/system/resources/previews/041/385/656/large_2x/ai-generated-fresh-vegetable-salad-in-a-wooden-bowl-isolated-on-transparent-background-free-png.png"
+      },
+      {
+        name: "Chicken Shawarma",
+        price: 9.30,
+        img: "https://static.vecteezy.com/system/resources/previews/039/651/892/non_2x/ai-generated-chicken-shawarma-wrap-isolated-on-transparent-background-png.png"
+      },
+      {
+        name: "Ice Cream Sundae",
+        price: 4.80,
+        img: "https://static.vecteezy.com/system/resources/previews/051/753/779/non_2x/ice-cream-sundae-isolated-on-transparent-background-free-png.png"
+      },
+      {
+        name: "Falafel Bowl",
+        price: 8.20,
+        img: "https://static.vecteezy.com/system/resources/previews/052/244/388/non_2x/falafel-bowl-with-pickled-onions-couscous-and-vegetables-isolated-on-a-transparent-background-free-png.png"
+      }
+    ];
+
+ 
+    const grid = document.getElementById('productGrid');
+
+    foodItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" />
+        <div class="product-info">
+          <h2>${item.name}</h2>
+          <p>Delicious and freshly prepared just for you.</p>
+          <div class="price">$${item.price.toFixed(2)}</div>
+          <div class="quantity-controls">
+            <button onclick="changeQty(this, -1)">−</button>
+            <input type="text" value="1" readonly />
+            <button onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="add-to-cart" onclick="addToCart(this, '${item.name}')">Add to Cart</button>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    function changeQty(button, delta) {
+      const input = button.parentElement.querySelector("input");
+      let qty = parseInt(input.value);
+      qty += delta;
+      if (qty < 1) qty = 1;
+      input.value = qty;
+    }
+
+    function addToCart(button, productName) {
+      const qty = button.parentElement.querySelector("input").value;
+      alert(`🛒 ${qty} x ${productName} added to your cart!`);
+    }
+  </script>
+</body>
+</html>
